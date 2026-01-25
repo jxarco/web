@@ -1,3 +1,43 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --pad-xs: 0.15rem 0.25rem;
+    --pad-sm: 0.25rem;
+    --pad-md: 0.4rem;
+    --pad-lg: 0.5rem;
+    --pad-xl: 0.75rem;
+    --pad-2xl: 1rem;
+
+    --color-background: var(--background);
+    --color-background-blur: var(--background-blur);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+}
+
+@utility pad-* { padding: --value(--pad-*); }
+
+@layer utilities {
+    .scrollbar-hidden::-webkit-scrollbar { display: none; }
+    .scrollbar-hidden { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
 body * {
     font-family: var(--global-code-font) !important
 }

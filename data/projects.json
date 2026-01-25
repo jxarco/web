@@ -21,7 +21,7 @@
         "type": "graphics",
         "description": "Native WebGPU Shadertoy-like using LexGUI.js",
         "year": "2025-Present",
-        "url": "https://upf-gti.github.io/ShaderHub/",
+        "url": "https://shaderhub.dev/",
         "preview": "shaderhub_preview",
         "video": "videos/shaderhub.mp4"
     },

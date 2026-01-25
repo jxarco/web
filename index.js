@@ -1,7 +1,5 @@
 import { LX } from 'lexgui';
-import 'lexgui/extensions/codeeditor.js';
-import 'lexgui/extensions/timeline.js';
-import 'lexgui/extensions/audio.js';
+import 'lexgui/extensions/CodeEditor.js';
 
 window.LX = LX;
 
@@ -36,7 +34,7 @@ function requestFile( url, dataType, nocache ) {
 };
 
 const area = await LX.init( { layoutMode: "document", rootClass: "wrapper" } );
-const starterTheme = LX.getTheme();
+const starterMode = LX.getMode();
 const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) );
 
 // Menubar
@@ -49,10 +47,10 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
 
     menubar.addButtons( [
         {
-            title: "Switch Theme",
-            icon: starterTheme == "dark" ? "Moon" : "Sun",
-            swap: starterTheme == "dark" ? "Sun" : "Moon",
-            callback:  (value, event) => { LX.switchTheme() }
+            title: "Switch Mode",
+            icon: starterMode == "dark" ? "Moon" : "Sun",
+            swap: starterMode == "dark" ? "Sun" : "Moon",
+            callback:  (value, event) => { LX.switchMode() }
         },
         {
             title: "Switch Spacing",
@@ -64,35 +62,35 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
 
 // Header
 {
-    const header = LX.makeContainer( [ null, "auto" ], "header-area flex flex-row border-top", "", area );
+    const header = LX.makeContainer( [ null, "auto" ], "header-area flex flex-row border-t-color", "", area );
 
     const headerLeft = LX.makeContainer( [ null, "auto" ], "flex flex-col gap-2 px-10 py-8", `
-        <p class="fg-secondary" style="max-width:32rem">Software developer.</p>
-        <h1 class="">Alex Rodríguez</h1>
-        <p class="leading-normal fg-secondary" style="max-width:48rem"> +8 years as a research and development engineer at Pompeu Fabra
+        <p class="text-secondary-foreground" style="max-width:32rem">Software developer.</p>
+        <p class="text-4xl font-bold">Alex Rodríguez</p>
+        <p class="leading-normal text-secondary-foreground" style="max-width:48rem"> +8 years as a research and development engineer at Pompeu Fabra
         University, teaching roles in Computer Graphics and Game Development. Passionate about videogames, graphics and web front-end :)</p>
     `, header );
 
     const headerRight = LX.makeContainer( [ null, "auto" ], "contact-rect flex flex-col gap-2 px-10 py-8 justify-center items-end", `
-    <p class="fg-primary text-end">
+    <p class="text-foreground text-end">
     alexroco.30@gmail.com<br>
     +34 634707943<br>
     08150, Barcelona<br>
     </p>
     <p class="text-md text-end">
-    <div class="flex flex-col gap-1 text-end">
-        <span class="fg-tertiary">Other links:</span>
-        <a class="fg-secondary decoration-none hover:text-underline" href="https://jxarco.itch.io/">jxarco.itch.io</a>
-        <a class="fg-secondary decoration-none hover:text-underline" href="https://www.youtube.com/watch?v=FcAQGF1KXts">youtube.com/coding-reel</a>
+    <div class="flex flex-col gap-1 text-end text-muted-foreground">
+        <span>Other links:</span>
+        <a class="decoration-none hover:text-underline" href="https://jxarco.itch.io/">jxarco.itch.io</a>
+        <a class="decoration-none hover:text-underline" href="https://www.youtube.com/watch?v=FcAQGF1KXts">youtube.com/coding-reel</a>
         <div class="flex flex-row gap-2 mt-2 justify-end">
-            <a class="fg-secondary decoration-none hover:fg-primary" href="https://github.com/jxarco/"><span style="font-size:1.5rem" class="devicon-github-plain cursor-pointer"></span></a>
-            <a class="fg-secondary decoration-none hover:fg-primary" href="https://www.linkedin.com/in/alejandro-roco/"><span style="font-size:1.5rem" class="devicon-linkedin-plain cursor-pointer"></span></a>
+            <a class="decoration-none hover:text-foreground" href="https://github.com/jxarco/"><span style="font-size:1.5rem" class="devicon-github-plain cursor-pointer"></span></a>
+            <a class="decoration-none hover:text-foreground" href="https://www.linkedin.com/in/alejandro-roco/"><span style="font-size:1.5rem" class="devicon-linkedin-plain cursor-pointer"></span></a>
         </div>
     </div>
     </p>`, header );
 
-    const cvDownloadButton = LX.makeContainer( [ "128px", "auto" ], "flex mt-2 p-4 cursor-pointer hover:bg-secondary border text-center justify-center", `
-        <div class="flex flex-row gap-3 items-center">${ LX.makeIcon( "FilePdf", { svgClass: "xl fg-primary" } ).innerHTML }<span class="fg-primary">CV</span></div>
+    const cvDownloadButton = LX.makeContainer( [ "128px", "auto" ], "flex mt-2 p-4 cursor-pointer hover:bg-secondary border-color text-center justify-center", `
+        <div class="flex flex-row gap-3 items-center">${ LX.makeIcon( "FilePdf", { svgClass: "xl text-foreground" } ).innerHTML }<span class="text-foreground">CV</span></div>
     `, headerLeft );
 
     cvDownloadButton.addEventListener( "click", ( e ) => {
@@ -102,74 +100,55 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
 
 // Skills
 {
-    const skillsContainer = LX.makeContainer( [ null, "auto" ], "border-top", "", area );
-    const title = LX.makeContainer( [ "auto", "auto" ], "fg-primary px-8 pt-6 font-bold font-code text-xl", "Skills", skillsContainer );
+    const skillsContainer = LX.makeContainer( [ null, "auto" ], "border-t-color", "", area );
+    const title = LX.makeContainer( [ "auto", "auto" ], "text-foreground px-8 pt-6 font-bold font-code text-xl", "Skills", skillsContainer );
     const innerCont = LX.makeContainer( [ "100%", "100%" ], "md:flex flex-row", "", skillsContainer );
 
     LX.makeContainer( [ "auto", "auto" ], "flex flex-col w-full md:w-1/2 gap-2 px-10 py-8 items-center text-center", `
-    <h3 class="mb-4">Languages</h3>
+    <span class="text-xl font-heavy mb-4 text-muted-foreground">Languages</span>
     <div class="flex flex-col gap-4">
-        <span class="fg-secondary">Spanish: Native</span>
-        <span class="fg-secondary">Catalan: Native</span>
-        <span class="fg-secondary">English: Professional Proficiency</span>
+        <span class="text-secondary-foreground">Spanish: Native</span>
+        <span class="text-secondary-foreground">Catalan: Native</span>
+        <span class="text-secondary-foreground">English: Professional Proficiency</span>
     </div>`, innerCont );
 
         LX.makeContainer( [ "auto", "auto" ], "flex flex-col w-full md:w-1/2 gap-2 px-10 py-8 items-center text-center", `
-        <h3 class="mb-4">Hard Skills</h3>
+        <span class="text-xl font-heavy mb-4 text-muted-foreground">Hard Skills</span>
         <div class="grid gap-4" style="grid-template-columns:repeat(2, 1fr)">
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-cplusplus-plain"></span><span class="fg-secondary">C++</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-javascript-plain"></span><span class="fg-secondary">JavaScript</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-c-plain"></span><span class="fg-secondary">C</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-typescript-plain"></span><span class="fg-secondary">TypeScript</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-python-plain"></span><span class="fg-secondary">Python</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-html5-plain"></span><span class="fg-secondary">HTML5 - CSS</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-visualstudio-plain"></span><span class="fg-secondary">Visual Studio</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-godot-plain"></span><span class="fg-secondary">Godot - GDScript</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-unrealengine-plain"></span><span class="fg-secondary">Unreal Engine</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-lua-plain"></span><span class="fg-secondary">LUA</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-webgpu-plain"></span><span class="fg-secondary">WebGL - WebGPU</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-opengl-plain"></span><span class="fg-secondary">OpenGL - Dx11</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-appwrite-plain"></span><span class="fg-secondary">Appwrite - Firebase</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-threejs-original"></span><span class="fg-secondary">Three.JS</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-github-plain"></span><span class="fg-secondary">Github</span></div>
-            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-trello-plain"></span><span class="fg-secondary">HacknPlan - Trello</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-cplusplus-plain"></span><span class="text-secondary-foreground">C++</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-javascript-plain"></span><span class="text-secondary-foreground">JavaScript</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-c-plain"></span><span class="text-secondary-foreground">C</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-typescript-plain"></span><span class="text-secondary-foreground">TypeScript</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-python-plain"></span><span class="text-secondary-foreground">Python</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-html5-plain"></span><span class="text-secondary-foreground">HTML5 - CSS</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-visualstudio-plain"></span><span class="text-secondary-foreground">Visual Studio</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-godot-plain"></span><span class="text-secondary-foreground">Godot - GDScript</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-unrealengine-plain"></span><span class="text-secondary-foreground">Unreal Engine</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-lua-plain"></span><span class="text-secondary-foreground">LUA</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-webgpu-plain"></span><span class="text-secondary-foreground">WebGL - WebGPU</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-opengl-plain"></span><span class="text-secondary-foreground">OpenGL - Dx11</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-appwrite-plain"></span><span class="text-secondary-foreground">Appwrite - Firebase</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-threejs-original"></span><span class="text-secondary-foreground">Three.JS</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-github-plain"></span><span class="text-secondary-foreground">Github</span></div>
+            <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="devicon-trello-plain"></span><span class="text-secondary-foreground">HacknPlan - Trello</span></div>
         </div>
     `, innerCont );
 
     LX.makeContainer( [ "auto", "auto" ], "flex flex-col w-full md:w-1/2 gap-2 px-10 py-8 items-center text-center", `
-    <h3 class="mb-4">Soft Skills</h3>
+    <span class="text-xl font-heavy mb-4 text-muted-foreground">Soft Skills</span>
     <div class="flex flex-col gap-4">
-        <span class="fg-secondary">Teamwork & Cooperation</span>
-        <span class="fg-secondary">Problem Solving</span>
-        <span class="fg-secondary">Organization</span>
-        <span class="fg-secondary">Leadership</span>
-        <span class="fg-secondary">Adaptation</span>
-        <span class="fg-secondary">Fast Learning</span>
+        <span class="text-secondary-foreground">Teamwork & Cooperation</span>
+        <span class="text-secondary-foreground">Problem Solving</span>
+        <span class="text-secondary-foreground">Organization</span>
+        <span class="text-secondary-foreground">Leadership</span>
+        <span class="text-secondary-foreground">Adaptation</span>
+        <span class="text-secondary-foreground">Fast Learning</span>
     </div>`, innerCont );
-}
-
-// Publications
-{
-    const pubContainer = LX.makeContainer( [ null, "auto" ], "border-top border-bottom", "", area );
-    const title = LX.makeContainer( [ "auto", "auto" ], "fg-primary px-8 pt-6 font-bold font-code text-xl", "Publications", pubContainer );
-
-    LX.makeContainer( [ "auto", "auto" ], "flex flex-col px-10 py-8 gap-4", `
-        <div class="flex flex-col gap-1">
-            <span class="fg-tertiary"><span class="fg-secondary font-semibold">Alejandro Rodríguez</span>, Pablo Luis García, Juan Sebastián Marquerie, Ricardo Marques, and Josep Blat. 2025.</span>
-            <span class="fg-primary font-bold">A Cross-Platform, WebGPU-Based 3D Engine for Real-Time Rendering and XR Applications. In Proceedings of the 30th International Conference on 3D Web Technology (Web3D '25).</span>
-            <a class="text-md fg-secondary decoration-none hover:text-underline" href="https://dl.acm.org/doi/10.1145/3746237.3746305">https://dl.acm.org/doi/10.1145/3746237.3746305</a>
-        </div>
-        <div class="flex flex-col gap-1">
-            <span class="fg-tertiary">Boris Bellalta, Miguel Casasnovas, Ferran Maura, <span class="fg-secondary font-semibold">Alejandro Rodríguez</span>, Juan S. Marquerie, Pablo L. García, Francesc Wilhelmi, Josep Blat. 2025.</span>
-            <span class="fg-primary font-bold">Understanding the Wi-Fi and VR streaming interplay: A comprehensible simulation and experimental study. Journal of Network and Computer Applications.</span>
-            <a class="text-md fg-secondary decoration-none hover:text-underline" href="https://doi.org/10.1016/j.jnca.2025.104391">https://doi.org/10.1016/j.jnca.2025.104391</a>
-        </div>
-    `, pubContainer );
 }
 
 // Content
 {
-    LX.makeContainer( [ "auto", "auto" ], "fg-primary px-8 pt-6 font-bold font-code text-xl", "Projects", area );
+    LX.makeContainer( [ "auto", "auto" ], "text-foreground px-8 pt-6 font-bold font-code text-xl border-t-color", "Projects", area );
 
     const tabs = area.addTabs( { parentClass: "p-4", sizes: [ "auto", "auto" ], contentClass: "p-6 pt-0" } );
     console.log(tabs)
@@ -215,9 +194,9 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
                 <div class="flex flex-col gap-1 w-full">
                     <div class="flex flex-row items-center">
                         <div class="text-lg font-bold"><span>${ project.name }</span></div>
-                        <div class="text-sm font-light fg-secondary text-end ml-auto"><span>${ project.year ?? "" }</div>
+                        <div class="text-sm font-light text-secondary-foreground text-end ml-auto"><span>${ project.year ?? "" }</div>
                     </div>
-                    <div class="text-md font-light fg-secondary"><span class="xline-clamp-1">${ project.description ?? "" }</div>
+                    <div class="text-md font-light text-secondary-foreground"><span class="xline-clamp-1">${ project.description ?? "" }</div>
                 </div>`, projectItem );
 
             if( project.content )
@@ -225,7 +204,7 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
                 switch( project.content?.type )
                 {
                     case "badge":
-                        const b = LX.badge( project.content?.html ?? "", "contrast border absolute top-0 right-0 m-2", { asElement: true } );
+                        const b = LX.badge( project.content?.html ?? "", "contrast border-color absolute top-0 right-0 m-2", { asElement: true } );
                         projectItem.appendChild( b );
                         break;
                 }
@@ -256,44 +235,63 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
     }
 
     {
-        const graphicsProjects = LX.makeContainer( [ null, "auto" ], "flex flex-col bg-primary border rounded-lg overflow-scroll" );
+        const graphicsProjects = LX.makeContainer( [ null, "auto" ], "flex flex-col border-color rounded-lg overflow-scroll" );
         tabs.add( "Graphics", graphicsProjects, { selected: true } );
         listProjects( "graphics", graphicsProjects );
     }
 
     {
-        const gameProjects = LX.makeContainer( [ null, "auto" ], "flex flex-col bg-primary border rounded-lg overflow-scroll" );
+        const gameProjects = LX.makeContainer( [ null, "auto" ], "flex flex-col border-color rounded-lg overflow-scroll" );
         tabs.add( "Games", gameProjects, { xselected: true } );
         listProjects( "game", gameProjects );
     }
 
     {
-        const webProjects = LX.makeContainer( [ "auto", "auto" ], "flex flex-col bg-primary border rounded-lg overflow-scroll" );
+        const webProjects = LX.makeContainer( [ "auto", "auto" ], "flex flex-col border-color rounded-lg overflow-scroll" );
         tabs.add( "Web", webProjects, { xselected: true } );
         listProjects( "web", webProjects );
     }
 }
 
-// Education
+// Publications
 {
-    const edContainer = LX.makeContainer( [ null, "auto" ], "border-top", "", area.root);
-    const title = LX.makeContainer( [ "auto", "auto" ], "fg-primary px-8 pt-6 font-bold font-code text-xl", "Education", edContainer );
+    const pubContainer = LX.makeContainer( [ null, "auto" ], "border-t-color", "", area.root );
+    const title = LX.makeContainer( [ "auto", "auto" ], "text-foreground px-8 pt-6 font-bold font-code text-xl", "Publications", pubContainer );
 
     LX.makeContainer( [ "auto", "auto" ], "flex flex-col px-10 py-8 gap-4", `
         <div class="flex flex-col gap-1">
-            <span class="fg-tertiary">Barcelona School of Management (Pompeu Fabra University).</span>
-            <span class="fg-primary font-bold"> M.S. degree in Design and Creation of Videogames.</span>
-            <span class="text-md fg-secondary">Barcelona, Spain, 2020-2021</span>
+            <span class="text-muted-foreground"><span class="text-secondary-foreground font-semibold">Alejandro Rodríguez</span>, Pablo Luis García, Juan Sebastián Marquerie, Ricardo Marques, and Josep Blat. 2025.</span>
+            <span class="text-foreground font-bold">A Cross-Platform, WebGPU-Based 3D Engine for Real-Time Rendering and XR Applications. In Proceedings of the 30th International Conference on 3D Web Technology (Web3D '25).</span>
+            <a class="text-md text-secondary-foreground decoration-none hover:text-underline" href="https://dl.acm.org/doi/10.1145/3746237.3746305">https://dl.acm.org/doi/10.1145/3746237.3746305</a>
         </div>
         <div class="flex flex-col gap-1">
-            <span class="fg-tertiary">Pompeu Fabra University.</span>
-            <span class="fg-primary font-bold">B.S. degree in Computer Science.</span>
-            <span class="text-md fg-secondary">Barcelona, Spain, 2014–2018</span>
+            <span class="text-muted-foreground">Boris Bellalta, Miguel Casasnovas, Ferran Maura, <span class="text-secondary-foreground font-semibold">Alejandro Rodríguez</span>, Juan S. Marquerie, Pablo L. García, Francesc Wilhelmi, Josep Blat. 2025.</span>
+            <span class="text-foreground font-bold">Understanding the Wi-Fi and VR streaming interplay: A comprehensible simulation and experimental study. Journal of Network and Computer Applications.</span>
+            <a class="text-md text-secondary-foreground decoration-none hover:text-underline" href="https://doi.org/10.1016/j.jnca.2025.104391">https://doi.org/10.1016/j.jnca.2025.104391</a>
+        </div>
+    `, pubContainer );
+}
+
+// Education
+{
+    const edContainer = LX.makeContainer( [ null, "auto" ], "border-t-color", "", area.root);
+    const title = LX.makeContainer( [ "auto", "auto" ], "text-foreground px-8 pt-6 font-bold font-code text-xl", "Education", edContainer );
+
+    LX.makeContainer( [ "auto", "auto" ], "flex flex-col px-10 py-8 gap-4", `
+        <div class="flex flex-col gap-1">
+            <span class="text-muted-foreground">Barcelona School of Management (Pompeu Fabra University).</span>
+            <span class="text-foreground font-bold"> M.S. degree in Design and Creation of Videogames.</span>
+            <span class="text-md text-secondary-foreground">Barcelona, Spain, 2020-2021</span>
         </div>
         <div class="flex flex-col gap-1">
-            <span class="fg-tertiary">Cambridge School.</span>
-            <span class="fg-primary font-bold"> FCE (First Certificate in English.</span>
-            <span class="text-md fg-secondary">Barcelona, Spain, 2015</span>
+            <span class="text-muted-foreground">Pompeu Fabra University.</span>
+            <span class="text-foreground font-bold">B.S. degree in Computer Science.</span>
+            <span class="text-md text-secondary-foreground">Barcelona, Spain, 2014–2018</span>
+        </div>
+        <div class="flex flex-col gap-1">
+            <span class="text-muted-foreground">Cambridge School.</span>
+            <span class="text-foreground font-bold"> FCE (First Certificate in English.</span>
+            <span class="text-md text-secondary-foreground">Barcelona, Spain, 2015</span>
         </div>
     `, edContainer );
 }
