@@ -70,10 +70,10 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
     const header = LX.makeContainer( [ null, "auto" ], "header-area border-t-color", "", area );
 
     const headerLeft = LX.makeContainer( [ null, "auto" ], "flex flex-col gap-2", `
-        <p class="text-secondary-foreground">Software developer.</p>
+        <p class="text-secondary-foreground">Software engineer.</p>
         <p class="text-4xl font-bold">Alex Rodríguez</p>
-        <p class="leading-normal text-secondary-foreground" style="max-width:48rem">+8 years as a research and development engineer at Pompeu Fabra
-        University, teaching roles in Computer Graphics and Game Development. Passionate about videogames, graphics and web front-end :)</p>
+        <p class="leading-normal text-secondary-foreground" style="max-width:48rem">Creating graphics for Cupra as a software engineer at EDAG. Previously, 8+ years as a research and development
+        engineer at Pompeu Fabra University, also teaching Computer Graphics and Game Development. Passionate about videogames, graphics and web front-end :)</p>
     `, header );
 
     LX.makeContainer( [ null, "auto" ], "header-contact", `
