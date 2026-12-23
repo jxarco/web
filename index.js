@@ -1,5 +1,7 @@
 import { LX } from 'lexgui';
 import 'lexgui/extensions/CodeEditor.js';
+import { createAsciiScene } from './ascii.js';
+import { decodeText, reducedMotion, revealCards, revealSections, rotateText, tiltCard } from './motion.js';
 
 window.LX = LX;
 
@@ -46,10 +48,6 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
 {
     const menubar = area.addMenubar( [] );
 
-    LX.addSignal( "@on_new_color_scheme", ( el, value ) => {
-        // 
-    } );
-
     menubar.addButtons( [
         {
             title: "Switch Mode",
@@ -70,11 +68,14 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
     const header = LX.makeContainer( [ null, "auto" ], "header-area border-t-color", "", area );
 
     const headerLeft = LX.makeContainer( [ null, "auto" ], "flex flex-col gap-2", `
-        <p class="text-secondary-foreground">Software engineer.</p>
-        <p class="text-4xl font-bold">Alex Rodríguez</p>
+        <p class="text-secondary-foreground"><span class="sr-only">Software engineer.</span><span class="header-role typing" aria-hidden="true">Software engineer.</span></p>
+        <p class="header-name text-4xl font-bold">Alex Rodríguez</p>
         <p class="leading-normal text-secondary-foreground" style="max-width:48rem">Creating graphics for Cupra as a software engineer at EDAG. Previously, 8+ years as a research and development
         engineer at Pompeu Fabra University, also teaching Computer Graphics and Game Development. Passionate about videogames, graphics and web front-end :)</p>
     `, header );
+
+    const canvas = LX.makeElement( "canvas", "header-canvas", "", header );
+    canvas.ariaHidden = "true";
 
     LX.makeContainer( [ null, "auto" ], "header-contact", `
         <div class="flex flex-col gap-1 text-foreground">
@@ -98,6 +99,18 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
     cvDownloadButton.addEventListener( "click", ( e ) => {
         window.open( "data/CV_ARodriguez_2025.pdf", "_blank" );
     } );
+
+    decodeText( headerLeft.querySelector( ".header-name" ) );
+    rotateText( headerLeft.querySelector( ".header-role" ), [ "Software engineer.", "Graphics programmer.", "Game developer." ] );
+
+    // The header is still usable without the 3D scene
+    try {
+        const scene = createAsciiScene( canvas, { reducedMotion } );
+        LX.addSignal( "@on_new_color_scheme", () => scene?.updateColor() );
+    } catch( err ) {
+        console.error( err );
+        canvas.remove();
+    }
 }
 
 // Skills
@@ -196,6 +209,8 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
             card.rel = "noopener";
         }
 
+        tiltCard( card );
+
         const media = card.querySelector( ".project-media" );
 
         if( project.content?.type === "badge" )
@@ -258,8 +273,9 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
     for( const [ name, type ] of [ [ "Graphics", "graphics" ], [ "Games", "game" ], [ "Web", "web" ] ] )
     {
         const list = LX.makeContainer( [ null, "auto" ], "project-list" );
-        tabs.add( name, list, { selected: type === "graphics" } );
+        tabs.add( name, list, { selected: type === "graphics", onSelect: () => revealCards( list ) } );
         projects.filter( p => p.type === type ).forEach( p => makeProjectCard( p, list ) );
+        revealCards( list );
     }
 }
 
@@ -368,3 +384,5 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
         ]
     } );
 }
+
+revealSections( LX.root );
