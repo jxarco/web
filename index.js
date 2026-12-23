@@ -183,16 +183,20 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
                 projectVideo.setAttribute( "async", true );
                 projectVideo.style.transition = "opacity 0.2s ease-out";
                 projectVideo.style.opacity = "0";
+                projectVideo.preload = "none"; // Downloaded on first hover
                 projectVideo.src = project.video;
                 projectVideo.volume = project.videoVolume ?? 0.4;
             }
             else if( project.iVideo )
             {
                 const projectVideo = LX.makeElement( "iframe", "absolute rounded-t-lg w-full h-full border-none", "", projectItem );
-                projectVideo.src = project.iVideo;
                 projectVideo.setAttribute( "allow", "" );
                 projectVideo.style.transition = "opacity 0.2s ease-out";
                 projectVideo.style.opacity = "0";
+                // The player is loaded on hover, show it only once it's ready
+                projectVideo.addEventListener( "load", () => {
+                    if( projectVideo.src === project.iVideo ) projectVideo.style.opacity = "1";
+                } );
             }
 
             const projectDesc = LX.makeContainer( ["100%", "100%"], "flex flex-row rounded-b-lg gap-6 p-4 items-center", `
@@ -224,8 +228,12 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
                 if( !project.video && !project.iVideo ) return;
                 e.preventDefault();
                 const video = projectItem.querySelector( "video" ) ?? projectItem.querySelector( "iframe" );
-                video.style.opacity = "1";
-                if( project.video ) video.play();
+                if( project.video )
+                {
+                    video.style.opacity = "1";
+                    video.play().catch( () => {} ); // Rejects if the mouse leaves before it loads
+                }
+                else video.src = project.iVideo;
             } );
 
             projectItem.addEventListener( "mouseleave", ( e ) => {
@@ -234,7 +242,7 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
                 const video = projectItem.querySelector( "video" ) ?? projectItem.querySelector( "iframe" );
                 video.style.opacity = "0";
                 if( project.video ) video.pause();
-                else video.src = project.iVideo;
+                else video.src = "about:blank";
             } );
         }
     }
