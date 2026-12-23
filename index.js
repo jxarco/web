@@ -116,9 +116,7 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
             [ "JavaScript", "javascript-plain" ],
             [ "TypeScript", "typescript-plain" ],
             [ "Python", "python-plain" ],
-            [ "LUA", "lua-plain" ]
-        ],
-        "Graphics": [
+            [ "LUA", "lua-plain" ],
             [ "WebGL - WebGPU", "webgpu-plain" ],
             [ "OpenGL - Dx11", "opengl-plain" ],
             [ "Three.JS", "threejs-original" ]
