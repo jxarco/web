@@ -275,12 +275,12 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
         <div class="flex flex-col gap-1">
             <span class="text-muted-foreground"><span class="text-secondary-foreground font-semibold">Alejandro Rodríguez</span>, Pablo Luis García, Juan Sebastián Marquerie, Ricardo Marques, and Josep Blat. 2025.</span>
             <span class="text-foreground font-bold">A Cross-Platform, WebGPU-Based 3D Engine for Real-Time Rendering and XR Applications. In Proceedings of the 30th International Conference on 3D Web Technology (Web3D '25).</span>
-            <a class="text-md text-secondary-foreground decoration-none hover:text-underline" href="https://dl.acm.org/doi/10.1145/3746237.3746305">https://dl.acm.org/doi/10.1145/3746237.3746305</a>
+            <a class="text-md text-secondary-foreground decoration-none hover:text-underline" style="overflow-wrap:anywhere" href="https://dl.acm.org/doi/10.1145/3746237.3746305">https://dl.acm.org/doi/10.1145/3746237.3746305</a>
         </div>
         <div class="flex flex-col gap-1">
             <span class="text-muted-foreground">Boris Bellalta, Miguel Casasnovas, Ferran Maura, <span class="text-secondary-foreground font-semibold">Alejandro Rodríguez</span>, Juan S. Marquerie, Pablo L. García, Francesc Wilhelmi, Josep Blat. 2025.</span>
             <span class="text-foreground font-bold">Understanding the Wi-Fi and VR streaming interplay: A comprehensible simulation and experimental study. Journal of Network and Computer Applications.</span>
-            <a class="text-md text-secondary-foreground decoration-none hover:text-underline" href="https://doi.org/10.1016/j.jnca.2025.104391">https://doi.org/10.1016/j.jnca.2025.104391</a>
+            <a class="text-md text-secondary-foreground decoration-none hover:text-underline" style="overflow-wrap:anywhere" href="https://doi.org/10.1016/j.jnca.2025.104391">https://doi.org/10.1016/j.jnca.2025.104391</a>
         </div>
     `, pubContainer );
 }
