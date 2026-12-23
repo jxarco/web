@@ -303,7 +303,7 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
         </div>
         <div class="flex flex-col gap-1">
             <span class="text-muted-foreground">Cambridge School.</span>
-            <span class="text-foreground font-bold"> FCE (First Certificate in English.</span>
+            <span class="text-foreground font-bold"> FCE (First Certificate in English).</span>
             <span class="text-md text-secondary-foreground">Barcelona, Spain, 2015</span>
         </div>
     `, edContainer );

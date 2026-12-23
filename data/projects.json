@@ -142,7 +142,7 @@
         "type": "web",
         "description": "NodeGraph editor, export FSM's as JSON",
         "year": "2021",
-        "url": "https://github.com/upf-gti/wgpuEngineSample",
+        "url": "https://github.com/jxarco/FSMGraphEditor",
         "preview": "FSME_preview"
     }
 ]
