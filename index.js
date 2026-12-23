@@ -97,7 +97,7 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
     `, headerLeft );
 
     cvDownloadButton.addEventListener( "click", ( e ) => {
-        window.open( "data/CV_ARodriguez_2025.pdf", "_blank" );
+        window.open( "data/CV_ARodriguez_2026.pdf", "_blank" );
     } );
 
     decodeText( headerLeft.querySelector( ".header-name" ) );
