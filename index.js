@@ -108,25 +108,38 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
         [ "English", "Professional Proficiency" ]
     ];
 
-    // [ name, devicon class ]
-    const hardSkills = [
-        [ "C++", "cplusplus-plain" ],
-        [ "JavaScript", "javascript-plain" ],
-        [ "C", "c-plain" ],
-        [ "TypeScript", "typescript-plain" ],
-        [ "Python", "python-plain" ],
-        [ "HTML5 - CSS", "html5-plain" ],
-        [ "Visual Studio", "visualstudio-plain" ],
-        [ "Godot - GDScript", "godot-plain" ],
-        [ "Unreal Engine", "unrealengine-plain" ],
-        [ "LUA", "lua-plain" ],
-        [ "WebGL - WebGPU", "webgpu-plain" ],
-        [ "OpenGL - Dx11", "opengl-plain" ],
-        [ "Appwrite - Firebase", "appwrite-plain" ],
-        [ "Three.JS", "threejs-original" ],
-        [ "Github", "github-plain" ],
-        [ "HacknPlan - Trello", "trello-plain" ]
-    ];
+    // Each group is a row: [ name, devicon class ]
+    const hardSkills = {
+        "Programming": [
+            [ "C++", "cplusplus-plain" ],
+            [ "C", "c-plain" ],
+            [ "JavaScript", "javascript-plain" ],
+            [ "TypeScript", "typescript-plain" ],
+            [ "Python", "python-plain" ],
+            [ "LUA", "lua-plain" ]
+        ],
+        "Graphics": [
+            [ "WebGL - WebGPU", "webgpu-plain" ],
+            [ "OpenGL - Dx11", "opengl-plain" ],
+            [ "Three.JS", "threejs-original" ]
+        ],
+        "Game Engines": [
+            [ "Unreal Engine", "unrealengine-plain" ],
+            [ "Godot - GDScript", "godot-plain" ]
+        ],
+        "Web": [
+            [ "HTML5 - CSS", "html5-plain" ],
+            [ "Appwrite - Firebase", "appwrite-plain" ],
+            [ "Cloudflare Workers", "cloudflareworkers-plain" ]
+        ],
+        "Tools": [
+            [ "Visual Studio", "visualstudio-plain" ],
+            [ "Github", "github-plain" ],
+            [ "Claude Code", "claudecode-plain" ],
+            [ "Jira", "jira-plain" ],
+            [ "HacknPlan - Trello", "trello-plain" ]
+        ]
+    };
 
     const softSkills = [ "Teamwork & Cooperation", "Problem Solving", "Organization", "Leadership", "Adaptation", "Fast Learning" ];
 
@@ -134,12 +147,13 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
     LX.makeContainer( [ "auto", "auto" ], "section-title text-foreground font-bold font-code", "Skills", skillsContainer );
 
     LX.makeContainer( [ "auto", "auto" ], "info-list", `
+        ${ Object.entries( hardSkills ).map( ( [ group, skills ] ) => `
         <div class="info-row">
-            <div class="info-label">Hard Skills</div>
-            <div class="info-grid">${ hardSkills.map( ( [ name, icon ] ) => `
+            <div class="info-label">${ group }</div>
+            <div class="info-grid">${ skills.map( ( [ name, icon ] ) => `
                 <div class="flex flex-row gap-3 items-center"><span style="font-size:1.75rem" class="shrink-0 devicon-${ icon }"></span><span class="text-secondary-foreground">${ name }</span></div>` ).join( "" ) }
             </div>
-        </div>
+        </div>` ).join( "" ) }
         <div class="info-row">
             <div class="info-label">Soft Skills</div>
             <div class="info-grid">${ softSkills.map( name => `
