@@ -112,7 +112,7 @@
         "year": "2017",
         "url": "https://www.youtube.com/watch?v=CFIizXzfcC0",
         "preview": "tje_preview",
-        "iVideo": "https://www.youtube.com/embed/CFIizXzfcC0?si=pBv-hWfPOVVY7auR&controls=0"
+        "iVideo": "https://www.youtube.com/embed/CFIizXzfcC0?si=pBv-hWfPOVVY7auR&controls=0&autoplay=1&mute=1"
     },
     {
         "name": "LexGUI.js",

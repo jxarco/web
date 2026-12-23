@@ -159,114 +159,95 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
 {
     LX.makeContainer( [ "auto", "auto" ], "section-title text-foreground font-bold font-code border-t-color", "Projects", area );
 
-    const tabs = area.addTabs( { parentClass: "p-4", sizes: [ "auto", "auto" ], contentClass: "p-6 pt-0" } );
-    console.log(tabs)
+    const tabs = area.addTabs( { parentClass: "project-tabs", sizes: [ "auto", "auto" ], contentClass: "project-content" } );
 
-    const listProjects = ( type, container ) => {
+    const makeProjectCard = ( project, parent ) => {
 
-        const listContainer = LX.makeContainer( ["100%", "auto"], "grid project-list gap-4 p-4 justify-center", "", container );
+        // Projects without url are not clickable
+        const card = LX.makeElement( project.url ? "a" : "div", "project-card decoration-none", `
+            <div class="project-media">
+                <img src="previews/${ project.preview ?? "project_preview" }.png" alt="" loading="lazy">
+            </div>
+            <div class="project-info">
+                <div class="project-heading">
+                    <span class="project-name">${ project.name }</span>
+                    ${ project.url ? LX.makeIcon( "ArrowUpRight", { svgClass: "project-arrow" } ).innerHTML : "" }
+                </div>
+                <span class="project-description">${ project.description ?? "" }</span>
+                <span class="project-year">${ project.year ?? "" }</span>
+            </div>`, parent );
 
-        for( const project of projects ?? [] )
+        if( project.url )
         {
-            if( project.type !== type )
-            {
-                continue;
-            }
+            card.href = project.url;
+            card.target = "_blank";
+            card.rel = "noopener";
+        }
 
-            const projectItem = LX.makeElement( "li", "relative project-item rounded-lg bg-secondary hover:bg-tertiary cursor-pointer overflow-hidden flex flex-col h-auto", "", listContainer );
+        const media = card.querySelector( ".project-media" );
 
-            const projectPreview = LX.makeElement( "img", "rounded-t-lg bg-secondary hover:bg-tertiary w-full border-none", "", projectItem );
-            projectPreview.src = project.preview ? `previews/${ project.preview }.png` : "previews/project_preview.png";
+        if( project.content?.type === "badge" )
+        {
+            media.appendChild( LX.badge( project.content.html ?? "", "contrast border-color absolute top-0 right-0 m-2", { asElement: true } ) );
+        }
 
-            if( project.video )
-            {
-                const projectVideo = LX.makeElement( "video", "absolute rounded-t-lg w-full border-none pointer-events-none", "", projectItem );
-                projectVideo.setAttribute( "disablePictureInPicture", false );
-                projectVideo.setAttribute( "disableRemotePlayback", false );
-                projectVideo.setAttribute( "loop", true );
-                projectVideo.setAttribute( "async", true );
-                projectVideo.style.transition = "opacity 0.2s ease-out";
-                projectVideo.style.opacity = "0";
-                projectVideo.preload = "none"; // Downloaded on first hover
-                projectVideo.src = project.video;
-                projectVideo.volume = project.videoVolume ?? 0.4;
-            }
-            else if( project.iVideo )
-            {
-                const projectVideo = LX.makeElement( "iframe", "absolute rounded-t-lg w-full h-full border-none", "", projectItem );
-                projectVideo.setAttribute( "allow", "" );
-                projectVideo.style.transition = "opacity 0.2s ease-out";
-                projectVideo.style.opacity = "0";
-                // The player is loaded on hover, show it only once it's ready
-                projectVideo.addEventListener( "load", () => {
-                    if( projectVideo.src === project.iVideo ) projectVideo.style.opacity = "1";
+        if( !project.video && !project.iVideo )
+        {
+            return;
+        }
+
+        LX.makeElement( "span", "project-play", LX.makeIcon( "Play", { svgClass: "sm" } ).innerHTML, media );
+
+        // Videos are loaded and played on hover
+        if( project.video )
+        {
+            const video = LX.makeElement( "video", "", "", media );
+            video.loop = true;
+            video.preload = "none";
+            video.src = project.video;
+            video.volume = project.videoVolume ?? 0.4;
+            video.addEventListener( "playing", () => card.classList.add( "playing" ) );
+
+            card.addEventListener( "mouseenter", () => {
+                video.muted = false;
+                video.play().catch( ( err ) => {
+                    // Browsers block sound until the user interacts with the page, so play it muted
+                    if( err.name !== "NotAllowedError" || !card.matches( ":hover" ) ) return;
+                    video.muted = true;
+                    video.play().catch( () => {} );
                 } );
-            }
-
-            const projectDesc = LX.makeContainer( ["100%", "100%"], "flex flex-row rounded-b-lg gap-6 p-4 items-center", `
-                <div class="flex flex-col gap-1 w-full">
-                    <div class="flex flex-row items-center">
-                        <div class="text-lg font-bold"><span>${ project.name }</span></div>
-                        <div class="text-sm font-light text-secondary-foreground text-end ml-auto"><span>${ project.year ?? "" }</div>
-                    </div>
-                    <div class="text-md font-light text-secondary-foreground"><span class="xline-clamp-1">${ project.description ?? "" }</div>
-                </div>`, projectItem );
-
-            if( project.content )
-            {
-                switch( project.content?.type )
-                {
-                    case "badge":
-                        const b = LX.badge( project.content?.html ?? "", "contrast border-color absolute top-0 right-0 m-2", { asElement: true } );
-                        projectItem.appendChild( b );
-                        break;
-                }
-            }
-
-            projectItem.addEventListener( "click", ( e ) => {
-                console.log(e)
-                if( project.url ) window.open( project.url, "_blank" );
             } );
 
-            projectItem.addEventListener( "mouseenter", ( e ) => {
-                if( !project.video && !project.iVideo ) return;
-                e.preventDefault();
-                const video = projectItem.querySelector( "video" ) ?? projectItem.querySelector( "iframe" );
-                if( project.video )
-                {
-                    video.style.opacity = "1";
-                    video.play().catch( () => {} ); // Rejects if the mouse leaves before it loads
-                }
-                else video.src = project.iVideo;
-            } );
-
-            projectItem.addEventListener( "mouseleave", ( e ) => {
-                if( !project.video && !project.iVideo ) return;
-                e.preventDefault();
-                const video = projectItem.querySelector( "video" ) ?? projectItem.querySelector( "iframe" );
-                video.style.opacity = "0";
-                if( project.video ) video.pause();
-                else video.src = "about:blank";
+            card.addEventListener( "mouseleave", () => {
+                card.classList.remove( "playing" );
+                video.pause();
             } );
         }
-    }
+        else
+        {
+            const iframe = LX.makeElement( "iframe", "", "", media );
+            iframe.allow = "autoplay";
+            iframe.tabIndex = -1;
+            iframe.addEventListener( "load", () => {
+                if( iframe.src === project.iVideo ) card.classList.add( "playing" );
+            } );
 
-    {
-        const graphicsProjects = LX.makeContainer( [ null, "auto" ], "flex flex-col border-color rounded-lg overflow-scroll" );
-        tabs.add( "Graphics", graphicsProjects, { selected: true } );
-        listProjects( "graphics", graphicsProjects );
-    }
+            card.addEventListener( "mouseenter", () => {
+                iframe.src = project.iVideo;
+            } );
 
-    {
-        const gameProjects = LX.makeContainer( [ null, "auto" ], "flex flex-col border-color rounded-lg overflow-scroll" );
-        tabs.add( "Games", gameProjects, { xselected: true } );
-        listProjects( "game", gameProjects );
-    }
+            card.addEventListener( "mouseleave", () => {
+                card.classList.remove( "playing" );
+                iframe.src = "about:blank";
+            } );
+        }
+    };
 
+    for( const [ name, type ] of [ [ "Graphics", "graphics" ], [ "Games", "game" ], [ "Web", "web" ] ] )
     {
-        const webProjects = LX.makeContainer( [ "auto", "auto" ], "flex flex-col border-color rounded-lg overflow-scroll" );
-        tabs.add( "Web", webProjects, { xselected: true } );
-        listProjects( "web", webProjects );
+        const list = LX.makeContainer( [ null, "auto" ], "project-list" );
+        tabs.add( name, list, { selected: type === "graphics" } );
+        projects.filter( p => p.type === type ).forEach( p => makeProjectCard( p, list ) );
     }
 }
 
