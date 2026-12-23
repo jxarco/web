@@ -26,6 +26,14 @@
         "video": "videos/shaderhub.mp4"
     },
     {
+        "name": "unity-to-glsl",
+        "type": "graphics",
+        "description": "Convert Unity ShaderGraphs to GLSL with live 3D preview",
+        "year": "2026",
+        "url": "https://jxarco.github.io/unity-to-glsl/",
+        "preview": "unity_to_glsl_preview"
+    },
+    {
         "name": "HDR4EU",
         "type": "graphics",
         "description": "Match real lighting conditions in synthetic scenes",
@@ -123,6 +131,22 @@
         "preview": "lx_preview"
     },
     {
+        "name": "PadelNote",
+        "type": "web",
+        "description": "Padel tracker for friends: matches, stats and rankings",
+        "year": "2026-Present",
+        "url": "https://padelnote.pages.dev/",
+        "preview": "padelnote_preview"
+    },
+    {
+        "name": "OpenWish",
+        "type": "web",
+        "description": "Shared wishlists that keep gifts a surprise",
+        "year": "2026-Present",
+        "url": "https://openwish.pages.dev/",
+        "preview": "openwish_preview"
+    },
+    {
         "name": "wgpuEngine Web Demo",
         "type": "web",
         "description": "Sample web demo of the C++ wgpuEngine",
@@ -135,7 +159,8 @@
         "type": "web",
         "description": "emscripten-webxr fork to Support WebXR-WebGPU binding",
         "year": "2025",
-        "url": "https://github.com/upf-gti/emscripten-webxr"
+        "url": "https://github.com/upf-gti/emscripten-webxr",
+        "preview": "webxr_webgpu_preview"
     },
     {
         "name": "FSMGraphEditor",

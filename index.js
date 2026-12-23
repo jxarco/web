@@ -347,7 +347,9 @@ const projects = JSON.parse( await requestFile( "data/projects.json", "text" ) )
                 ]
             }
         ],
-        credits: `${ new Date().getUTCFullYear() } Alex Rodríguez. Website source code on GitHub.`,
+        credits: `${ new Date().getUTCFullYear() } Alex Rodríguez. Website source code on GitHub.<br>
+            WebGPU logo by <a class="hover:text-underline" href="https://www.w3.org/">W3C</a> (<a class="hover:text-underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+            WebXR logo by the <a class="hover:text-underline" href="https://github.com/immersive-web/webxr-samples">Immersive Web Community Group</a>.`,
         socials: [
             { title: "Github", link: "https://github.com/jxarco", icon: "Github@solid" },
             { title: "LinkedIn", link: "https://www.linkedin.com/in/alejandro-roco/", icon: "Linkedin@solid" }
